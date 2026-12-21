@@ -1,1 +1,3 @@
 ghoshalz.art
+ghoshalart
+ghoshal
