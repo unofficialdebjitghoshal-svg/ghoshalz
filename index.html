@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<link rel="icon" type="image/png" href="favicon.png">
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GHOSHALZ | From 2004 - Still Running</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:105px}
+body{font-family:Inter,sans-serif;background:#0a0a0a;color:#f5f5f5;overflow-x:hidden}
+header{position:fixed;top:0;left:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:20px 60px;background:rgba(10,10,10,0.6);backdrop-filter:blur(10px);z-index:1000}
+.logo{font-family:'Playfair Display',serif;font-size:28px}
+nav a{margin-left:25px;color:#aaa;text-decoration:none;transition:0.3s}
+nav a:hover{color:#fff}
+.nav-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-left:auto}
+nav{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px 20px}
+nav a{margin-left:0;white-space:nowrap}
+.account-options{display:flex;align-items:center;justify-content:flex-end;gap:20px;padding-right:0}
+.nav-future{color:var(--muted-text);font-size:inherit;letter-spacing:.04em;white-space:nowrap;opacity:.72;cursor:default}
+.cover{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000;text-align:center;z-index:2000;transition:opacity 1.15s ease, transform 1.15s ease}
+.cover{perspective:1000px;transform-style:preserve-3d;backface-visibility:hidden}
+.cover h1{transform-style:preserve-3d;backface-visibility:hidden;will-change:transform,opacity,filter;}
+.profile-slider{position:relative;width:220px;height:220px;margin-bottom:22px;display:flex;align-items:center;justify-content:center}
+.profile-slider img{width:190px;height:190px;border-radius:50%;object-fit:cover;border:2px solid var(--panel-border);box-shadow:0 12px 36px var(--soft-shadow);transition:opacity .35s ease}
+.profile-slider .slide-arrow{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid var(--panel-border);background:var(--panel-bg);color:var(--page-text);font-size:20px;cursor:pointer;z-index:2}
+.profile-slider .slide-prev{left:-2px}.profile-slider .slide-next{right:-2px}
+.profile-dots{position:absolute;bottom:-5px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.profile-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:var(--muted-text);opacity:.4;cursor:pointer}
+.profile-dots button.active{opacity:1;background:var(--accent);transform:scale(1.25)}
+.cover h1{font-size:50px;font-family:'Playfair Display',serif}
+.cover p{color:#777;margin-top:10px}
+.main{margin-top:100vh}
+.section{min-height:100vh;padding:140px 10% 100px;opacity:0;transform:translateY(80px);transition:all 1.35s cubic-bezier(0.22,1,0.36,1);position:relative}
+.section.active{opacity:1;transform:translateY(0)}
+.contents-list{display:flex;flex-direction:column;gap:18px;margin-top:30px;max-width:680px}
+.contents-list a{display:flex;align-items:center;gap:22px;padding:13px 0;border-bottom:1px solid var(--panel-border);font-size:clamp(18px,2.2vw,24px);letter-spacing:.06em;color:#aaa;text-decoration:none;transition:all 0.3s ease}
+.contents-list a span{font-size:12px;letter-spacing:.12em;opacity:.65;min-width:28px}
+.contents-list a:hover{color:#fff;transform:translateX(10px)}
+.contents-intro{color:var(--muted-text);letter-spacing:.04em;line-height:1.7}
+.contents-page .section-title{margin-bottom:12px}
+.members-login{max-width:440px;margin-top:28px;padding:28px;border:1px solid var(--panel-border);background:var(--panel-bg);backdrop-filter:blur(8px);box-shadow:0 10px 30px var(--soft-shadow)}
+.members-login p{color:var(--muted-text);line-height:1.7;margin-bottom:18px}
+.members-password-row{display:flex;gap:8px;margin-bottom:12px}
+.members-login input{width:100%;min-width:0;padding:14px 15px;background:var(--page-bg);color:var(--page-text);border:1px solid var(--panel-border);border-radius:4px;font:inherit;outline:none}
+.members-login input:focus{border-color:var(--accent)}
+.members-login button{padding:12px 22px;background:var(--page-text);color:var(--page-bg);border:1px solid var(--panel-border);border-radius:4px;font:inherit;cursor:pointer}
+.members-password-row button{flex:0 0 auto;padding:0 14px;background:var(--panel-bg);color:var(--page-text)}
+.members-login button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#membersMessage{display:block!important;min-height:22px;margin-top:12px;padding:8px 0;font-size:14px;color:#b42318!important;font-weight:600;line-height:1.5}
+
+.members-room{display:none;position:fixed;inset:0;z-index:5000;min-height:100vh;overflow-y:auto;background:var(--page-bg);color:var(--page-text);background-image:radial-gradient(ellipse at 15% 12%,rgba(255,255,255,.42),transparent 40%),radial-gradient(ellipse at 85% 85%,rgba(151,143,126,.13),transparent 42%);align-items:center;justify-content:center;padding:110px 7% 70px}
+.members-room.is-open{display:flex}
+.members-room-inner{width:min(900px,100%);min-height:62vh;border:1px solid var(--panel-border);background:var(--panel-bg);box-shadow:0 18px 60px var(--soft-shadow);padding:clamp(32px,7vw,80px);display:flex;flex-direction:column;justify-content:center}
+.members-room-kicker{font-size:12px;letter-spacing:.22em;color:var(--muted-text);margin-bottom:34px}
+.members-room h1{font-family:'Playfair Display',serif;font-weight:400;font-size:clamp(34px,6vw,64px);letter-spacing:.02em;margin-bottom:18px}
+.members-room p{color:var(--muted-text);line-height:1.8}
+.members-room-divider{width:72px;height:1px;background:var(--accent);margin:30px 0}
+.members-room-note{font-size:14px;letter-spacing:.04em}
+#membersLogoutButton{align-self:flex-start;margin-top:42px;padding:13px 24px;border:1px solid var(--panel-border);background:var(--page-text);color:var(--page-bg);font:inherit;letter-spacing:.1em;cursor:pointer}
+/* Blue loading ring shown after a correct Members Only password. */
+.members-loading{position:fixed;inset:0;z-index:6000;display:none;align-items:center;justify-content:center;flex-direction:column;gap:22px;background:rgba(7,12,22,.94);color:#eef6ff}
+.members-loading.is-visible{display:flex}
+.members-loading-ring{width:88px;height:88px;border-radius:50%;background:conic-gradient(#249bff 0deg,#249bff var(--ring-progress,0deg),rgba(255,255,255,.14) var(--ring-progress,0deg),rgba(255,255,255,.14) 360deg);display:grid;place-items:center;position:relative}
+.members-loading-ring::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#081321}
+.members-loading-ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(36,155,255,.25)}
+.members-loading-label{font-size:12px;letter-spacing:.22em;color:#b9dfff}
+.members-loading-ring.complete{animation:ringGlow .35s ease-out}
+@keyframes ringGlow{50%{filter:drop-shadow(0 0 18px rgba(36,155,255,.9))}}
+
+
+.section-title{font-size:42px;margin-bottom:30px;font-family:'Playfair Display',serif}
+.page-number{position:absolute;top:140px;right:60px;font-size:14px;color:#555;letter-spacing:2px}
+.works-search{display:flex;gap:10px;max-width:620px;margin:18px 0 24px;flex-wrap:wrap}
+.works-search input{flex:1;min-width:190px;padding:13px 15px;background:var(--panel-bg);color:var(--page-text);border:1px solid var(--panel-border);border-radius:4px;font:inherit;outline:none}
+.works-search input:focus{border-color:var(--accent)}
+.works-search button{padding:12px 22px;background:var(--page-text);color:var(--page-bg);border:1px solid var(--panel-border);border-radius:4px;font:inherit;cursor:pointer}
+#searchMessage{color:var(--muted-text);font-size:14px;margin:-10px 0 18px;min-height:20px}
+.folder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;transition:opacity 0.5s ease;margin-top:20px}
+.folder{border:1px solid #222;padding:40px;text-align:center;background:#0f0f0f;cursor:pointer;transition:all 0.3s ease}
+.folder:hover{background:#181818;transform:translateY(-5px)}
+.folder.active{border-color:#888;background:#1a1a1a;transform:scale(0.98)}
+.series{display:none;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:20px;opacity:0;transform:translateY(30px);transition:all 0.6s ease}
+.series.active{display:grid;opacity:1;transform:translateY(0)}
+.artwork{border:1px solid #222;padding:10px;background:#111;display:flex;flex-direction:column;align-items:stretch}
+.artwork img{width:100%;height:auto;max-height:360px;object-fit:contain;display:block;margin:0;padding:0;cursor:pointer}
+.meta{font-size:13px;color:#aaa;margin-top:6px;padding:0;line-height:1.4;text-align:left}
+#backBtn{position:sticky;top:100px;margin-bottom:20px;padding:10px 18px;background:#111;color:#aaa;border:1px solid #333;cursor:pointer;display:none;transition:all 0.3s ease;z-index:10}
+#backBtn:hover{color:#fff;border-color:#555;transform:translateX(-3px)}
+.exhibition-list{border-left:2px solid #333;padding-left:20px}
+.exhibition-item{margin-bottom:20px}
+.contact-box{border:1px solid #222;padding:20px;background:#111;max-width:400px}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.92);display:none;align-items:center;justify-content:center;z-index:3000;cursor:pointer;padding:20px}
+.lightbox.active{display:flex}
+.lightbox img{max-width:92vw;max-height:88vh;object-fit:contain;border:1px solid #333;background:#111}
+.lightbox-close{position:absolute;top:24px;right:28px;font-size:44px;line-height:1;color:#fff;cursor:pointer;user-select:none}
+@media (max-width:768px){
+ header{padding:16px 20px;flex-direction:column;gap:10px;align-items:flex-start}
+ .nav-wrap{width:100%;align-items:flex-end;gap:8px}
+ nav{justify-content:flex-start;gap:8px 14px}
+ nav a{margin:0;font-size:12px}
+ .account-options{justify-content:flex-end;gap:16px}
+ .nav-future{font-size:12px}
+ .section{padding:120px 6% 80px}
+ .page-number{right:20px;top:120px}
+ .cover h1{font-size:36px}
+ .profile-slider{width:190px;height:190px}
+ .profile-slider img{width:160px;height:160px}
+ .section-title{font-size:32px}
+ .artwork img{height:auto;max-height:280px}
+}
+
+#toolbar button{padding:10px 18px;background:#222;color:#fff;border:1px solid #555;border-radius:6px;cursor:pointer}
+#toolbar button:hover{background:#444}
+#lightboxImg{transition:transform .25s ease;}
+
+/* GHOSHALZ theme system */
+:root{
+  color-scheme:light;
+  --page-bg:#d8d5cd;
+  --page-text:#292a28;
+  --muted-text:#656660;
+  --panel-bg:rgba(244,242,235,.72);
+  --panel-hover:rgba(255,255,255,.72);
+  --panel-border:rgba(55,56,51,.20);
+  --header-bg:rgba(216,213,205,.78);
+  --cover-bg:#d8d5cd;
+  --cover-text:#292a28;
+  --accent:#827d70;
+  --soft-shadow:rgba(40,39,34,.08);
+}
+body{
+  background-color:var(--page-bg);
+  color:var(--page-text);
+  background-image:
+    radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.42),transparent 38%),
+    radial-gradient(ellipse at 88% 82%,rgba(151,143,126,.13),transparent 42%),
+    repeating-linear-gradient(0deg,rgba(80,76,65,.018) 0,rgba(80,76,65,.018) 1px,transparent 1px,transparent 5px);
+  background-attachment:fixed;
+  transition:background-color .35s ease,color .35s ease,background-image .35s ease;
+}
+header{background:var(--header-bg);border-bottom:1px solid var(--panel-border)}
+.logo,.section-title,.cover h1{color:var(--page-text)}
+nav a,.contents-list a,.meta,.cover p,.page-number{color:var(--muted-text)}
+nav a:hover,.contents-list a:hover{color:var(--page-text)}
+.cover{background:var(--cover-bg);color:var(--cover-text)}
+.cover img{border-color:var(--panel-border)}
+.folder,.artwork,.contact-box,.series .artwork{
+  background:var(--panel-bg);
+  border-color:var(--panel-border);
+  box-shadow:0 10px 30px var(--soft-shadow);
+  backdrop-filter:blur(8px);
+}
+.folder:hover{background:var(--panel-hover)}
+.folder.active{background:var(--panel-hover);border-color:var(--accent)}
+#backBtn{background:var(--panel-bg);color:var(--page-text);border-color:var(--panel-border)}
+#backBtn:hover{color:var(--page-text);border-color:var(--accent)}
+.lightbox{background:rgba(12,13,14,.94)}
+#toolbar button{background:var(--panel-bg);color:var(--page-text);border-color:var(--panel-border)}
+#toolbar button:hover{background:var(--panel-hover)}
+.theme-switcher{
+  position:fixed;right:22px;left:auto;top:112px;bottom:auto;
+  display:flex;flex-direction:column;align-items:center;gap:9px;
+  padding:10px 9px;border:1px solid var(--panel-border);border-radius:30px;
+  background:var(--panel-bg);backdrop-filter:blur(12px);
+  box-shadow:0 5px 22px var(--soft-shadow);z-index:1500;
+}
+.theme-switcher button{
+  flex:0 0 auto;width:30px;height:30px;padding:0;
+  border-radius:50%;border:1px solid rgba(40,40,40,.28);
+  cursor:pointer;font-size:0;line-height:0;
+  box-shadow:0 2px 8px rgba(0,0,0,.12);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.theme-switcher button:hover{transform:scale(1.12)}
+.theme-switcher button[aria-pressed="true"]{
+  border:2px solid var(--page-text);
+  box-shadow:0 0 0 3px var(--page-bg),0 0 0 4px var(--accent);
+  transform:scale(1.08);
+}
+.theme-switcher button[data-set-theme="light"]{background:#f3f0e8}
+.theme-switcher button[data-set-theme="medium"]{background:#aaa69c}
+.theme-switcher button[data-set-theme="dark"]{background:#25282b}
+.theme-switcher button[data-set-theme="yellow-ochre"]{background:#c58b24}
+.theme-switcher button[data-set-theme="brown"]{background:#70452f}
+.theme-switcher button[data-set-theme="prussian-blue"]{background:#003153}
+body[data-theme="light"]{
+  --page-bg:#f3f0e8;--page-text:#262722;--muted-text:#77766e;
+  --panel-bg:rgba(255,255,255,.70);--panel-hover:rgba(255,255,255,.95);
+  --panel-border:rgba(50,50,45,.16);--header-bg:rgba(243,240,232,.82);
+  --cover-bg:#f3f0e8;--cover-text:#262722;--accent:#9b8e79;
+  --soft-shadow:rgba(40,39,34,.06);
+}
+body[data-theme="dark"]{
+  color-scheme:dark;
+  --page-bg:#17191b;--page-text:#ece9e1;--muted-text:#aaa9a2;
+  --panel-bg:rgba(35,38,40,.82);--panel-hover:rgba(48,52,54,.94);
+  --panel-border:rgba(230,226,214,.16);--header-bg:rgba(23,25,27,.82);
+  --cover-bg:#17191b;--cover-text:#ece9e1;--accent:#b7aa91;
+  --soft-shadow:rgba(0,0,0,.22);
+}
+body[data-theme="yellow-ochre"]{
+  --page-bg:#d8c18b;--page-text:#302719;--muted-text:#665536;
+  --panel-bg:rgba(246,231,190,.78);--panel-hover:rgba(255,243,211,.94);
+  --panel-border:rgba(69,51,20,.22);--header-bg:rgba(216,193,139,.86);
+  --cover-bg:#d8c18b;--cover-text:#302719;--accent:#a66f16;
+  --soft-shadow:rgba(57,42,17,.12);
+}
+body[data-theme="brown"]{
+  --page-bg:#493326;--page-text:#f1e7dc;--muted-text:#d0b9a5;
+  --panel-bg:rgba(83,59,43,.84);--panel-hover:rgba(105,75,54,.94);
+  --panel-border:rgba(245,226,205,.20);--header-bg:rgba(73,51,38,.88);
+  --cover-bg:#493326;--cover-text:#f1e7dc;--accent:#c18b5b;
+  --soft-shadow:rgba(0,0,0,.22);
+}
+body[data-theme="prussian-blue"]{
+  --page-bg:#18354a;--page-text:#edf1f2;--muted-text:#b9cbd4;
+  --panel-bg:rgba(28,62,82,.84);--panel-hover:rgba(39,78,101,.94);
+  --panel-border:rgba(225,239,245,.20);--header-bg:rgba(24,53,74,.88);
+  --cover-bg:#18354a;--cover-text:#edf1f2;--accent:#8baec1;
+  --soft-shadow:rgba(0,0,0,.24);
+}
+body[data-theme="dark"]{
+  background-image:
+    radial-gradient(ellipse at 12% 8%,rgba(115,119,115,.12),transparent 38%),
+    radial-gradient(ellipse at 88% 82%,rgba(125,111,88,.10),transparent 42%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0,rgba(255,255,255,.012) 1px,transparent 1px,transparent 5px);
+}
+@media(max-width:768px){
+  .theme-switcher{right:10px;left:auto;top:145px;bottom:auto;gap:7px;padding:8px 7px}
+  .theme-switcher button{width:25px;height:25px}
+}
+
+
+/* Members Only BACK control: hidden until access is granted, then fixed above all layers. */
+#membersBackButton{position:fixed!important;left:24px!important;bottom:24px!important;z-index:999999!important;display:none!important;align-items:center!important;justify-content:center!important;min-width:140px!important;min-height:52px!important;margin:0!important;padding:14px 28px!important;border:2px solid #249bff!important;border-radius:4px!important;background:#081321!important;color:#fff!important;font:600 14px Inter,sans-serif!important;letter-spacing:.14em!important;cursor:pointer!important;visibility:visible!important;opacity:1!important;box-shadow:0 8px 28px rgba(0,0,0,.45)!important}
+#membersBackButton.is-visible{display:inline-flex!important}
+#membersBackButton:hover{background:#12365a!important;border-color:#fff!important;transform:translateY(-2px)}
+#membersBackButton:focus-visible{outline:3px solid #249bff!important;outline-offset:4px!important}
+
+/* GHOSHALZ colour atmosphere: a subtle multi-colour field that follows the selected theme. */
+:root{
+  --wash-one:rgba(190,112,91,.22);
+  --wash-two:rgba(77,139,132,.20);
+  --wash-three:rgba(204,164,91,.22);
+  --wash-four:rgba(158,112,145,.15);
+}
+body{
+  background-color:var(--page-bg);
+  background-image:
+    radial-gradient(ellipse 58% 48% at 8% 12%,var(--wash-one),transparent 78%),
+    radial-gradient(ellipse 54% 52% at 91% 18%,var(--wash-two),transparent 78%),
+    radial-gradient(ellipse 62% 54% at 72% 88%,var(--wash-three),transparent 78%),
+    radial-gradient(ellipse 48% 44% at 18% 82%,var(--wash-four),transparent 78%),
+    repeating-linear-gradient(0deg,rgba(80,76,65,.018) 0,rgba(80,76,65,.018) 1px,transparent 1px,transparent 5px);
+  background-attachment:fixed;
+  background-size:cover;
+}
+.cover{
+  background-color:var(--cover-bg);
+  background-image:
+    radial-gradient(ellipse 62% 54% at 18% 20%,var(--wash-one),transparent 78%),
+    radial-gradient(ellipse 58% 58% at 84% 28%,var(--wash-two),transparent 78%),
+    radial-gradient(ellipse 62% 55% at 70% 90%,var(--wash-three),transparent 78%),
+    radial-gradient(ellipse 48% 46% at 10% 88%,var(--wash-four),transparent 78%);
+}
+body[data-theme="light"]{
+  --wash-one:rgba(211,128,111,.25);--wash-two:rgba(102,166,158,.22);
+  --wash-three:rgba(220,181,105,.25);--wash-four:rgba(174,137,174,.19);
+}
+body[data-theme="medium"]{
+  --wash-one:rgba(190,112,91,.25);--wash-two:rgba(77,139,132,.22);
+  --wash-three:rgba(204,164,91,.24);--wash-four:rgba(158,112,145,.18);
+}
+body[data-theme="dark"]{
+  --wash-one:rgba(135,64,76,.27);--wash-two:rgba(42,111,113,.24);
+  --wash-three:rgba(151,111,53,.22);--wash-four:rgba(93,76,137,.22);
+}
+body[data-theme="yellow-ochre"]{
+  --wash-one:rgba(170,82,49,.26);--wash-two:rgba(69,119,104,.22);
+  --wash-three:rgba(226,174,64,.27);--wash-four:rgba(126,83,119,.17);
+}
+body[data-theme="brown"]{
+  --wash-one:rgba(190,99,65,.25);--wash-two:rgba(75,125,111,.22);
+  --wash-three:rgba(201,151,81,.22);--wash-four:rgba(137,89,123,.20);
+}
+body[data-theme="prussian-blue"]{
+  --wash-one:rgba(55,126,157,.27);--wash-two:rgba(67,139,119,.23);
+  --wash-three:rgba(190,145,75,.20);--wash-four:rgba(126,91,151,.22);
+}
+
+
+/* Matte colour atmospheres: soft pigment-like gradients, never glossy or neon. */
+.theme-switcher button[data-set-theme="royal-red"]{background:#78313b}
+body[data-theme="light"]{--wash-one:rgba(190,112,100,.20);--wash-two:rgba(91,145,139,.18);--wash-three:rgba(198,165,111,.20);--wash-four:rgba(151,119,150,.15)}
+body[data-theme="medium"]{--wash-one:rgba(171,103,91,.22);--wash-two:rgba(79,132,126,.20);--wash-three:rgba(185,148,87,.21);--wash-four:rgba(143,105,137,.17)}
+body[data-theme="dark"]{--wash-one:rgba(121,59,70,.25);--wash-two:rgba(39,91,94,.23);--wash-three:rgba(129,91,48,.20);--wash-four:rgba(78,66,112,.20)}
+body[data-theme="yellow-ochre"]{--wash-one:rgba(164,83,61,.22);--wash-two:rgba(65,112,96,.20);--wash-three:rgba(205,158,66,.23);--wash-four:rgba(122,81,113,.16)}
+body[data-theme="brown"]{--wash-one:rgba(180,91,66,.22);--wash-two:rgba(66,111,100,.20);--wash-three:rgba(180,132,72,.20);--wash-four:rgba(128,78,111,.18)}
+body[data-theme="prussian-blue"]{--wash-one:rgba(53,111,137,.24);--wash-two:rgba(62,126,111,.21);--wash-three:rgba(165,126,69,.18);--wash-four:rgba(111,79,133,.20)}
+body[data-theme="royal-red"]{
+  --page-bg:#51272e;--page-text:#f2e9e5;--muted-text:#d1b9b6;
+  --panel-bg:rgba(91,48,55,.80);--panel-hover:rgba(111,58,66,.91);
+  --panel-border:rgba(244,224,218,.19);--header-bg:rgba(81,39,46,.88);
+  --cover-bg:#51272e;--cover-text:#f2e9e5;--accent:#d18b83;
+  --soft-shadow:rgba(22,8,11,.22);
+  --wash-one:rgba(176,79,85,.28);--wash-two:rgba(74,119,113,.21);
+  --wash-three:rgba(174,128,76,.20);--wash-four:rgba(119,76,113,.21);
+}
+body[data-theme="royal-red"] .theme-switcher button[data-set-theme="royal-red"]{outline-color:#f2e9e5}
+
+/* The train appears only on a section change, travelling slowly across a dark, visible track. */
+#sectionTrain{position:fixed;left:0;right:0;bottom:20px;height:88px;z-index:4500;pointer-events:none;opacity:0;visibility:hidden;--train-duration:15s}
+#sectionTrain.is-running{visibility:visible;opacity:1;animation:train-appear var(--train-duration) linear both}
+#sectionTrain .train-track{position:absolute;left:0;right:0;bottom:9px;height:17px;border-top:4px solid #171717;border-bottom:4px solid #171717;background:repeating-linear-gradient(90deg,transparent 0 22px,#202020 22px 28px);opacity:1;box-shadow:0 2px 3px rgba(0,0,0,.28)}
+#sectionTrain .toy-engine{position:absolute;left:-260px;bottom:14px;width:220px;height:54px;display:flex;align-items:flex-end;gap:5px;filter:drop-shadow(0 4px 3px rgba(0,0,0,.18))}
+#sectionTrain .engine-body{position:relative;width:76px;height:36px;border-radius:8px 12px 5px 5px;background:#a84e45;border:2px solid rgba(55,31,30,.55)}
+#sectionTrain .engine-cabin{position:absolute;right:7px;top:-24px;width:30px;height:25px;border-radius:5px 5px 0 0;background:#c47a5e;border:2px solid rgba(55,31,30,.55)}
+#sectionTrain .engine-window{position:absolute;inset:5px 5px 6px;background:#e8c9a1;border-radius:2px}
+#sectionTrain .engine-stack{position:absolute;left:10px;top:-14px;width:12px;height:15px;background:#6f4b3d;border-radius:3px 3px 0 0}
+#sectionTrain .engine-nose{position:absolute;left:-13px;bottom:5px;width:17px;height:17px;border-radius:50%;background:#d7a35d;border:2px solid #6b4537}
+#sectionTrain .toy-wagon{position:relative;width:42px;height:25px;border-radius:4px;background:#718d83;border:2px solid rgba(43,54,48,.6)}
+#sectionTrain .toy-wagon.gold{background:#c49b5d}
+#sectionTrain .toy-wheel{position:absolute;bottom:-9px;left:9px;width:13px;height:13px;border-radius:50%;background:#353638;border:3px solid #b7a18a;box-shadow:18px 0 0 -1px #353638,18px 0 0 2px #b7a18a}
+#sectionTrain .engine-wheels{position:absolute;left:13px;bottom:-9px;width:16px;height:16px;border-radius:50%;background:#353638;border:3px solid #c8b49c;box-shadow:35px 0 0 -1px #353638,35px 0 0 2px #c8b49c}
+#sectionTrain .smoke{position:absolute;left:3px;top:-30px;width:15px;height:15px;border-radius:50%;background:rgba(18,18,18,.96);filter:blur(1.5px);box-shadow:0 0 5px rgba(0,0,0,.35);animation:smoke-rise 1.8s ease-out infinite}
+#sectionTrain .smoke.s2{left:-5px;top:-24px;width:19px;height:19px;background:rgba(25,25,25,.92);animation-delay:.55s}
+#sectionTrain .smoke.s3{left:9px;top:-19px;width:12px;height:12px;background:rgba(8,8,8,.98);animation-delay:1.1s}
+@keyframes train-appear{0%{transform:translateX(0);opacity:0}3%{opacity:1}96%{opacity:1}100%{transform:translateX(calc(100vw + 300px));opacity:0}}
+@keyframes smoke-rise{0%{transform:translate(0,7px) scale(.5);opacity:0}18%{opacity:.95}100%{transform:translate(-12px,-39px) scale(1.8);opacity:0}}
+@media(prefers-reduced-motion:reduce){#sectionTrain.is-running{animation:none;opacity:0;visibility:hidden}}
+
+
+
+/* GHOSHALZ final readability and lightbox navigation refinements */
+.lightbox{cursor:default;}
+.lightbox-content{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:94vw;max-height:94vh;}
+.lightbox-content img{display:block;max-width:88vw;max-height:78vh;object-fit:contain;}
+#lightboxCounter{color:#fff;font:500 14px Inter,sans-serif;letter-spacing:.08em;text-align:center;}
+#toolbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+#toolbar button{padding:10px 16px;border-radius:6px;cursor:pointer;}
+.lightbox-prev,.lightbox-next{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:3005;
+  width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.55);
+  background:rgba(255,255,255,.14);color:#fff;font-size:24px;line-height:1;cursor:pointer;
+  display:grid;place-items:center;transition:background .2s ease,transform .2s ease;
+}
+.lightbox-prev{left:22px}.lightbox-next{right:22px}
+.lightbox-prev:hover,.lightbox-next:hover{background:rgba(255,255,255,.28);transform:translateY(-50%) scale(1.06)}
+.lightbox-close{border:0;background:transparent;padding:4px 10px;z-index:3010;}
+
+/* Every theme supplies readable foreground colours for all site content. */
+body,.section,.section p,.section li,.section strong,.section em,
+.contents-intro,.contents-list a,.contents-list a span,
+.folder,.folder *,.artwork,.artwork .meta,
+.exhibition-list,.exhibition-item,.contact-item,.contact-box,
+.members-login,.members-room,.members-room-inner,.members-room h1,
+.members-room p,.members-room-kicker,.members-room-note,
+.logo,.section-title,.cover h1,.cover p,.page-number{
+  color:var(--page-text);
+}
+nav a,.nav-future,.contents-list a,.cover p,.page-number,.meta,
+#searchMessage,.contents-intro,.members-login p,.members-room p,
+.members-room-kicker,.members-room-note{color:var(--muted-text);}
+.contents-list a:hover,nav a:hover{color:var(--page-text);}
+.folder,.artwork,.contact-box,.members-login,.members-room-inner{
+  color:var(--page-text);border-color:var(--panel-border);
+}
+.folder:hover,.folder.active{color:var(--page-text);}
+.artwork .meta{color:var(--muted-text);}
+input,textarea,select{color:var(--page-text);}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+#membersMessage{color:#b42318!important;}
+@media(max-width:600px){
+  .lightbox{padding:12px;}
+  .lightbox-content{max-width:96vw;}
+  .lightbox-content img{max-width:94vw;max-height:72vh;}
+  .lightbox-prev,.lightbox-next{width:36px;height:36px;font-size:18px;}
+  .lightbox-prev{left:5px}.lightbox-next{right:5px}
+  #toolbar{gap:6px;}
+  #toolbar button{padding:9px 10px;font-size:12px;}
+}
+
+
+/* AXIONN-INSPIRED GHOSHALZ VISUAL REDESIGN — preserves existing content/features */
+:root{
+  --page-bg:#090b0d; --page-text:#f3f2ee; --muted-text:#9a9da1;
+  --panel-bg:rgba(22,25,28,.86); --panel-hover:rgba(35,39,43,.96);
+  --panel-border:rgba(235,238,240,.15); --header-bg:rgba(9,11,13,.78);
+  --cover-bg:#090b0d; --cover-text:#f3f2ee; --accent:#b8d9ff;
+  --soft-shadow:rgba(0,0,0,.34);
+  --wash-one:rgba(50,88,128,.16); --wash-two:rgba(100,115,130,.12);
+  --wash-three:rgba(60,105,150,.14); --wash-four:rgba(120,130,140,.08);
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  font-family:Inter,Arial,sans-serif; letter-spacing:-.015em;
+  background-color:var(--page-bg); color:var(--page-text);
+  background-image:radial-gradient(ellipse at 12% 5%,var(--wash-one),transparent 45%),
+    radial-gradient(ellipse at 90% 40%,var(--wash-two),transparent 42%),
+    radial-gradient(ellipse at 50% 100%,var(--wash-three),transparent 55%);
+}
+header{
+  padding:18px 5vw; background:var(--header-bg); backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--panel-border);
+}
+.logo{font-family:Inter,sans-serif;font-size:clamp(20px,2.2vw,30px);font-weight:700;letter-spacing:.22em}
+.cover{
+  background-color:var(--cover-bg);
+  background-image:radial-gradient(ellipse at 20% 20%,var(--wash-one),transparent 55%),
+    radial-gradient(ellipse at 80% 75%,var(--wash-three),transparent 55%);
+}
+.cover h1{font-family:Inter,sans-serif;font-size:clamp(48px,10vw,130px);font-weight:700;letter-spacing:-.07em;line-height:.95}
+.cover p{font-size:clamp(12px,1.4vw,16px);letter-spacing:.22em;text-transform:uppercase;margin-top:22px}
+.profile-slider{width:min(34vw,300px);height:min(34vw,300px);margin-bottom:38px}
+.profile-slider img{width:100%;height:100%;border-radius:8px;border:1px solid var(--panel-border);box-shadow:0 25px 70px var(--soft-shadow)}
+.profile-slider .slide-arrow{border-radius:50%;background:rgba(15,18,21,.78);color:#fff;border-color:rgba(255,255,255,.3)}
+.main{margin-top:100vh}
+.section{padding:clamp(100px,13vw,180px) 7vw 100px;min-height:auto}
+.section-title{font-family:Inter,sans-serif;font-size:clamp(34px,6vw,78px);font-weight:650;letter-spacing:-.055em;line-height:1.02;margin-bottom:42px}
+.page-number{top:clamp(100px,13vw,180px);right:7vw;color:var(--muted-text);letter-spacing:.2em}
+.contents-intro{max-width:700px;font-size:clamp(15px,1.5vw,19px)}
+.contents-list{max-width:100%;margin-top:45px;gap:0}
+.contents-list a{font-size:clamp(20px,3.2vw,42px);padding:22px 4px;border-bottom:1px solid var(--panel-border);color:var(--page-text);letter-spacing:-.04em}
+.contents-list a span{font-size:12px;min-width:38px;color:var(--accent)}
+.contents-list a:hover{transform:translateX(14px);color:var(--accent)}
+.folder-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.folder{padding:clamp(25px,4vw,55px);border-radius:8px;background:var(--panel-bg);border-color:var(--panel-border);text-align:left;font-size:clamp(17px,2vw,25px);font-weight:600;letter-spacing:-.03em}
+.folder:hover{background:var(--panel-hover);transform:translateY(-7px);border-color:var(--accent)}
+.series{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
+.artwork{border:1px solid var(--panel-border);border-radius:8px;padding:12px;background:var(--panel-bg);overflow:hidden;transition:transform .35s ease,border-color .35s ease}
+.artwork:hover{transform:translateY(-5px);border-color:var(--accent)}
+.artwork img{width:100%;height:clamp(280px,36vw,540px);max-height:none;object-fit:contain;background:rgba(0,0,0,.12);border-radius:4px}
+.meta{padding:12px 4px 3px;font-size:12px;letter-spacing:.08em;color:var(--muted-text)}
+.works-search input,.members-login input{border-radius:8px}
+.works-search button,.members-login button{border-radius:8px}
+.exhibition-list{border-left-color:var(--accent);padding-left:24px}
+.exhibition-item{padding:14px 0;line-height:1.7}
+.contact-box,.members-login{border-radius:10px}
+.lightbox{backdrop-filter:blur(18px);background:rgba(3,5,7,.96)}
+.lightbox img{border:0;background:transparent}
+#toolbar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+#toolbar button{border-radius:30px;padding:10px 16px}
+.theme-switcher{right:18px;top:105px;border-radius:30px}
+.theme-switcher button{width:25px;height:25px}
+body[data-theme="light"]{--wash-one:rgba(125,155,185,.14);--wash-two:rgba(160,170,180,.12);--wash-three:rgba(130,155,185,.13);--wash-four:rgba(180,190,200,.08)}
+body[data-theme="medium"]{--wash-one:rgba(50,88,128,.16);--wash-two:rgba(100,115,130,.12);--wash-three:rgba(60,105,150,.14);--wash-four:rgba(120,130,140,.08)}
+body[data-theme="dark"]{--wash-one:rgba(45,70,100,.18);--wash-two:rgba(75,85,100,.12);--wash-three:rgba(35,75,110,.16);--wash-four:rgba(90,100,120,.08)}
+body[data-theme="yellow-ochre"]{--wash-one:rgba(155,110,35,.18);--wash-two:rgba(90,115,85,.12);--wash-three:rgba(180,135,45,.16);--wash-four:rgba(125,85,55,.09)}
+body[data-theme="brown"]{--wash-one:rgba(150,85,55,.18);--wash-two:rgba(80,110,90,.12);--wash-three:rgba(175,120,65,.15);--wash-four:rgba(120,75,90,.09)}
+body[data-theme="prussian-blue"]{--wash-one:rgba(40,105,145,.2);--wash-two:rgba(70,115,135,.12);--wash-three:rgba(30,85,130,.17);--wash-four:rgba(70,100,140,.1)}
+body[data-theme="royal-red"]{--wash-one:rgba(145,45,55,.18);--wash-two:rgba(85,105,95,.12);--wash-three:rgba(165,65,55,.15);--wash-four:rgba(125,70,90,.1)}
+@media(max-width:768px){
+  header{padding:14px 5%;gap:8px}
+  .section{padding:115px 5% 75px}
+  .page-number{right:5%;top:115px}
+  .profile-slider{width:190px;height:190px}
+  .artwork img{height:auto;max-height:65vh}
+  .theme-switcher{right:8px;top:155px;gap:6px;padding:7px}
+  .theme-switcher button{width:22px;height:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
+
+/* PINNED HERO STAGE: keep the opening screen in place while the wordmark moves toward the viewer */
+#cover.cover{position:fixed!important;inset:0!important;width:100%;height:100vh;min-height:100svh;margin:0;z-index:2500;transform-origin:50% 50%;}
+.main{margin-top:100vh!important;position:relative;perspective:1200px;perspective-origin:50% 42%;transform-style:preserve-3d;}
+#contents{transform-origin:50% 50%;backface-visibility:hidden;}
+#cover h1{position:relative;z-index:3;will-change:transform,opacity,filter;text-shadow:0 18px 55px rgba(0,0,0,.22);}
+/* AXIONN-STYLE MOTION LAYER */
+:root{--motion-ease:cubic-bezier(.22,.75,.18,1)}
+body{overflow-x:hidden}
+#ghoshalz-progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent,#b8d9ff);z-index:10000;transition:width .08s linear}
+#ghoshalz-orb{position:absolute;top:16vh;right:-8vw;width:clamp(180px,34vw,520px);aspect-ratio:1;border-radius:50%;pointer-events:none;z-index:0;
+ background:radial-gradient(circle at 35% 35%,rgba(140,190,230,.24),rgba(65,105,145,.08) 42%,transparent 70%);
+ filter:blur(2px);animation:ghOrbFloat 16s ease-in-out infinite alternate}
+.cover{position:relative;isolation:isolate;overflow:hidden;perspective:1100px;transform-style:preserve-3d}
+.cover>*{position:relative;z-index:1}
+.cover h1{animation:ghHeroIn 1.15s var(--motion-ease) both;transform-origin:50% 50%;transform-style:preserve-3d;will-change:transform,opacity,filter;text-shadow:0 12px 45px rgba(0,0,0,.22)}
+.cover p,.cover small{animation:ghHeroIn 1.2s .18s var(--motion-ease) both}
+.gh-motion-ready .section:not(#contents),.gh-motion-ready .artwork,.gh-motion-ready .folder,
+.gh-motion-ready .exhibition-item,.gh-motion-ready .contact-box,.gh-motion-ready .members-login{
+ opacity:0;transform:translateY(35px);transition:opacity 1.15s var(--motion-ease),transform 1.15s var(--motion-ease)}
+.gh-motion-ready .gh-revealed{opacity:1!important;transform:translateY(0)!important}
+.artwork{transform-origin:center bottom}
+.artwork img{transition:transform 1.05s var(--motion-ease),filter 1.05s var(--motion-ease)}
+.artwork:hover img{transform:scale(1.035);filter:saturate(1.08)}
+.folder,.contents-list a{transition:transform .75s var(--motion-ease),color .5s,background .5s,border-color .5s}
+#ghoshalz-mouse-glow{position:fixed;width:220px;height:220px;left:0;top:0;border-radius:50%;pointer-events:none;z-index:0;
+ background:radial-gradient(circle,rgba(130,180,220,.07),transparent 68%);transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}
+@keyframes ghHeroIn{from{opacity:0;transform:translateY(32px);filter:blur(7px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes ghOrbFloat{from{transform:translate3d(0,-25px,0) rotate(0)}to{transform:translate3d(-45px,35px,0) rotate(16deg)}}
+@media(max-width:700px){#ghoshalz-orb{right:-25vw;top:12vh;width:75vw}.gh-motion-ready .section,.gh-motion-ready .artwork,.gh-motion-ready .folder{transform:translateY(20px)}}
+@media(prefers-reduced-motion:reduce){#ghoshalz-orb,.cover h1,.cover p,.cover small{animation:none!important}.gh-motion-ready .section,.gh-motion-ready .artwork,.gh-motion-ready .folder,.gh-motion-ready .contents-list a{opacity:1!important;transform:none!important;transition:none!important}}
+
+
+/* CLICK-TO-DROP GEOMETRIC PARTICLES */
+#ghoshalz-click-particles{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:99999}
+.gh-click-particle{position:absolute;top:-55px;left:0;opacity:0;will-change:transform,opacity;
+ animation:ghParticleFall var(--fall-time,3s) cubic-bezier(.22,.65,.35,1) forwards}
+.gh-click-particle.line{width:2px;height:var(--shape-size,30px);background:var(--particle-color);border-radius:2px}
+.gh-click-particle.square{width:var(--shape-size,18px);height:var(--shape-size,18px);border:1.5px solid var(--particle-color);transform:rotate(25deg)}
+.gh-click-particle.triangle{width:0;height:0;border-left:calc(var(--shape-size,18px)*.6) solid transparent;
+ border-right:calc(var(--shape-size,18px)*.6) solid transparent;border-bottom:var(--shape-size,18px) solid var(--particle-color)}
+.gh-click-particle.circle{width:var(--shape-size,15px);height:var(--shape-size,15px);border:1.5px solid var(--particle-color);border-radius:50%}
+@keyframes ghParticleFall{
+  0%{opacity:0;transform:translate3d(0,0,0) rotate(0deg)}
+  12%{opacity:.9}
+  82%{opacity:.75}
+  100%{opacity:0;transform:translate3d(var(--drift,40px),110vh,0) rotate(var(--spin,260deg))}
+}
+@media(prefers-reduced-motion:reduce){.gh-click-particle{animation-duration:.5s!important}}
+
+/* GO DEEPER transition overrides */
+#cover.cover{overflow:visible!important;clip-path:none!important;}
+#cover h1{animation:none!important;transform-style:preserve-3d!important;backface-visibility:visible!important;}
+#contents{transform-style:preserve-3d!important;}
+
+/* CONTENTS PAGE FIX: keep the full list visible; leave its parent transform/opacity to the 3D scroll controller. */
+#contents.contents-page{position:relative;min-height:100vh;}
+#contents.contents-page .section-title,
+#contents.contents-page .contents-intro,
+#contents.contents-page .contents-list{visibility:visible!important;}
+#contents.contents-page .contents-list{display:flex!important;position:relative;z-index:20;flex-direction:column;opacity:1!important;filter:none!important;}
+#contents.contents-page .contents-list a{display:flex!important;visibility:visible!important;opacity:1!important;transform:none!important;filter:none!important;pointer-events:auto!important;}
+
+/* FINAL CONTENTS VISIBILITY + LAYOUT SAFETY */
+#contents.contents-page{display:block!important;min-height:100vh!important;height:auto!important;overflow:visible!important;position:relative!important;isolation:isolate;}
+#contents.contents-page .section-title{display:block!important;}
+#contents.contents-page .contents-list{display:flex!important;visibility:visible!important;flex-direction:column!important;gap:18px!important;max-width:680px!important;position:relative!important;z-index:30!important;margin:30px 0 0!important;}
+#contents.contents-page .contents-list a{display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;z-index:31!important;}
+</style>
+</head>
+<body>
+<div id="cover" class="cover">
+  <div class="profile-slider" aria-label="Profile photo slideshow">
+    <button class="slide-arrow slide-prev" id="profilePrev" type="button" aria-label="Previous profile photo">‹</button>
+    <img id="profileSlide" src="images/profile-01.jpg" alt="GHOSHALZ profile photo">
+    <button class="slide-arrow slide-next" id="profileNext" type="button" aria-label="Next profile photo">›</button>
+    <div class="profile-dots" id="profileDots" aria-label="Choose profile photo"></div>
+  </div>
+  <h1>GHOSHALZ</h1>
+  <p>From 2004 - Still Running</p>
+</div>
+<header>
+  <div class="logo">GHOSHALZ</div>
+  <div class="theme-switcher" role="group" aria-label="Choose website colour theme">
+    <button type="button" data-set-theme="light" aria-label="Light" title="Light" aria-pressed="false"></button>
+    <button type="button" data-set-theme="medium" aria-label="Medium" title="Medium" aria-pressed="true"></button>
+    <button type="button" data-set-theme="dark" aria-label="Dark" title="Dark" aria-pressed="false"></button>
+    <button type="button" data-set-theme="yellow-ochre" aria-label="Yellow ochre" title="Yellow Ochre" aria-pressed="false"></button>
+    <button type="button" data-set-theme="brown" aria-label="Brown" title="Brown" aria-pressed="false"></button>
+    <button type="button" data-set-theme="prussian-blue" aria-label="Prussian blue" title="Prussian Blue" aria-pressed="false"></button>
+    <button type="button" data-set-theme="royal-red" aria-label="Royal red" title="Royal Red" aria-pressed="false"></button>
+  </div>
+  <div class="nav-wrap">
+    <div class="account-options" aria-label="Account options">
+      <span class="nav-future" aria-disabled="true" title="Login will be available later">LOGIN</span>
+      <span class="nav-future" aria-disabled="true" title="Sign up will be available later">SIGN UP</span>
+    </div>
+  </div>
+</header>
+<div class="main">
+  <section id="contents" class="section active contents-page">
+    <div class="page-number">01</div>
+    <h2 class="section-title">CONTENTS</h2>
+    <p class="contents-intro"></p>
+    <div class="contents-list" aria-label="Website contents">
+      <a href="#about"><span>02</span> ABOUT</a>
+      <a href="#artist-statement"><span>03</span> ARTIST STATEMENT</a>
+      <a href="#biography"><span>04</span> BIOGRAPHY</a>
+      <a href="#works"><span>05</span> WORKS</a>
+      <a href="#exhibitions"><span>06</span> EXHIBITIONS</a>
+      <a href="#research-papers"><span>07</span> RESEARCH PAPERS</a>
+      <a href="#buy-sell"><span>08</span>SHOP</a>
+      <a href="#members-only"><span>09</span> MEMBERS ONLY</a>
+      <a href="#contact"><span>10</span> CONTACTS</a>
+    </div>
+  </section>
+  <section id="about" class="section active">
+    <div class="page-number">02</div>
+    <h2 class="section-title">ABOUT</h2>
+    <p style="max-width:700px;color:var(--page-text);line-height:1.8">
+
+GHOSHALZ is the artistic identity of Debjit Ghoshal, a visual artist whose practice explores the shifting relationships between human existence, memory, environment, and the structures of everyday life.
+
+Working across painting, drawing, printmaking, and experimental processes, his practice develops through observation, material exploration, and an ongoing engagement with the world around him. His works often emerge from the tensions between presence and absence, permanence and change, personal experience and collective reality.
+
+Rather than approaching art as a fixed language, GHOSHALZ considers it an evolving process of inquiry, where images, materials, and ideas continuously transform. Each body of work becomes an independent space for investigation, shaped by its own context, visual language, and conceptual direction.
+
+From intimate observations to broader reflections on society and the environment, his practice seeks to question familiar realities and reveal the complexities embedded within them.
+    </p>
+  </section>
+  <section id="artist-statement" class="section active">
+    <div class="page-number">03</div>
+    <h2 class="section-title">ARTIST STATEMENT</h2>
+     <p style="max-width:700px;color:var(--page-text);line-height:1.8">
+
+My artistic practice is an ongoing exploration of human existence, memory, displacement, urban transformation, and the relationship between individuals and their surrounding environments.
+
+I approach art as a process of observation, questioning, and investigation. My works often emerge from everyday experiences, changing landscapes, social realities, and the traces that time leaves behind. I am particularly interested in how places, objects, and human experiences carry memories, conflicts, and fragments of history.
+
+Working across painting, drawing, printmaking, and experimental techniques, I explore the expressive possibilities of different materials and processes. Each medium offers a distinct visual language through which I examine ideas of presence and absence, destruction and continuity, vulnerability and resistance.
+
+My practice does not seek to provide fixed answers or predetermined interpretations. Instead, I aim to create visual spaces where personal experiences intersect with collective realities, allowing viewers to engage with the work through their own observations and reflections.
+
+For me, art is not merely a means of representation; it is a continuous process of understanding, questioning, and responding to the world. It remains an evolving journey shaped by experience, experimentation, and the desire to discover new possibilities of expression.
+      
+  </section>
+  <section id="biography" class="section active">
+    <div class="page-number">04</div>
+    <h2 class="section-title">BIOGRAPHY</h2>
+    <p style="max-width:700px;color:var(--page-text);line-height:1.8">
+I was born into a family where my father is a businessman and my mother is a homemaker. My journey towards art began during my early childhood, long before I could fully comprehend its significance or recognise it as a possible direction for my life.
+
+As a child, I struggled with conventional learning and found it difficult to communicate verbally. Expressing myself through spoken language was not always easy. Consequently, I began cutting paper into different shapes and forms as an alternative means of expression. It became an instinctive way of communicating thoughts and feelings that I could not adequately articulate through words. Looking back, I recognise these early experiments as the beginning of my relationship with visual language.
+
+My maternal uncle introduced me to the fundamentals of painting and played an important role in my initial exposure to art. However, a defining moment occurred when I was in Class Four. One day, I noticed someone painting on a classroom blackboard. The image remained in my mind even after I returned home from school. Almost spontaneously, I began painting myself. What started as an impulsive act gradually developed into an enduring engagement with artistic expression.
+
+During my childhood, I never particularly excelled in academics or conventional sporting activities. I attempted to find my place in different disciplines, including football, swimming, athletics, and gymnastics, but none seemed to hold my interest or provide a sense of belonging. Football often made me apprehensive; I would become frightened even when the ball approached from behind. Swimming presented another challenge, as I could never overcome my fear of water. My attempts at athletics and gymnastics also failed to develop into lasting interests. Gradually, I began to recognise that my inclination and natural curiosity lay elsewhere.
+
+By Class Eight, I had already developed a strong determination to pursue formal education in art and had begun envisioning myself studying at an art college. My father initially wanted me to pursue Science, but my own interests drew me towards the Humanities. I eventually chose Arts in Class Eleven, bringing my academic direction closer to the aspiration I had carried since childhood.
+
+My journey towards formal art education was not without obstacles. After completing school, I was unable to secure admission to college for a year. This period of uncertainty became a significant phase in my life, testing my patience and determination. Nevertheless, my commitment to pursuing art remained unchanged.
+
+I am currently pursuing my education in Visual Arts at Indian Art College, where I continue to develop my understanding of artistic processes, materials, techniques, and visual language. My academic journey remains an integral part of my artistic development, allowing me to engage with critical inquiry, experimentation, and the broader dimensions of contemporary art.
+
+My artistic practice encompasses painting, drawing, printmaking, and experimental approaches. Through these mediums, I investigate various aspects of human experience, memory, social realities, environmental transformations, and the relationship between individuals and their surroundings. My ongoing projects reflect an evolving engagement with visual narratives, material processes, and the complexities of contemporary existence.
+
+Looking back, I recognise that my early difficulties with communication, my unconventional relationship with education, and my inability to identify with conventional extracurricular activities were significant elements in the formation of my artistic identity. What I could not always communicate through words, I gradually learned to explore through images, forms, materials, and artistic processes.
+
+For me, art is not merely a profession, an acquired skill, or a means of representation. It is a fundamental language of expression, a mode of inquiry, and an ongoing process of understanding the world. My journey continues through observation, experimentation, critical reflection, and an enduring commitment to artistic creation.
+    </p>
+  </section>
+  <section id="works" class="section active">
+    <div class="page-number">05</div>
+    <h2 class="section-title">WORKS</h2>
+    <div class="works-search" role="search">
+      <input id="artworkSearch" type="search" placeholder="Search by image name" aria-label="Search artwork by image filename">
+      <button type="button" id="artworkSearchBtn">SEARCH</button>
+    </div>
+    <p id="searchMessage" aria-live="polite"></p>
+    <div class="folder-grid" id="folders">
+      <div class="folder" onclick="openSeries(&#39;s0&#39;, this)">DRAWINGS</div>
+      <div class="folder" onclick="openSeries(&#39;s1&#39;, this)">BROKEN CITY</div>
+      <div class="folder" onclick="openSeries(&#39;s2&#39;, this)">NOTEBOOK OF 2023</div>
+      <div class="folder" onclick="openSeries(&#39;s3&#39;, this)">BETWEEN RAIN AND ROOTS</div>
+      <div class="folder" onclick="openSeries(&#39;s4&#39;, this)">SEDIMENTS OF SILENCE</div>
+      <div class="folder" onclick="openSeries(&#39;s5&#39;, this)">AFTERMATH</div>
+      <div class="folder" onclick="openSeries(&#39;s6&#39;, this)">BOOK OF BENGAL</div>
+      <div class="folder" onclick="openSeries(&#39;s7&#39;, this)">AQUATINT</div>
+      <div class="folder" onclick="openSeries(&#39;s8&#39;, this)">LINOCUT AND WOODCUT</div>
+      <div class="folder" onclick="openSeries(&#39;s9&#39;, this)">EXPERIMENTAL</div>
+    </div>
+    <button id="backBtn" onclick="goBack()">← Back to Series</button>
+    
+<div id="s0" class="series">
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/DRAWINGS/50913.jpg.jpeg" alt="Drawing 50913">
+    <div class="meta">50913</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/DRAWINGS/50920.jpg (1).jpeg" alt="Drawing 50920">
+    <div class="meta">50920</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/DRAWINGS/50921.jpg.jpeg" alt="Drawing 50921">
+    <div class="meta">50921</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/DRAWINGS/50922.jpg (1).jpeg" alt="Drawing 50922">
+    <div class="meta">50922</div>
+  </div>
+</div>
+<div id="s1" class="series">
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/BROKEN CITY/1.jpeg" alt="Broken City 1">
+    <div class="meta">1</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/BROKEN CITY/1.png" alt="Broken City 1">
+    <div class="meta">1</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/BROKEN CITY/2.jpg" alt="Broken City 2">
+    <div class="meta">2</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/BROKEN CITY/4.jpeg" alt="Broken City 4">
+    <div class="meta">4</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/BROKEN CITY/4.png" alt="Broken City 4">
+    <div class="meta">4</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/BROKEN CITY/5.png" alt="Broken City 5">
+    <div class="meta">5</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/BROKEN CITY/6.png" alt="Broken City 6">
+    <div class="meta">6</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/BROKEN CITY/7.jpg" alt="Broken City 7">
+    <div class="meta">7</div>
+  </div>
+
+</div>
+<div id="s2" class="series">
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201101.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201101</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201118.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201118</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201140.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201140</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201150.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201150</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201228.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201228</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201243.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201243</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201253.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201253</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201309.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201309</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201340.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201340</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201353.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201353</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201423.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201423</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201436.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201436</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201445.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201445</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201453.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201453</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201456.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201456</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201508.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201508</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201514.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201514</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201525.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201525</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201531.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201531</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201553.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201553</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201609.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201609</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201613.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201613</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201624.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201624</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201628.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201628</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201640.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201640</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201643.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201643</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201655.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201655</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201704.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201704</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201722.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201722</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201731.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201731</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201918.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201918</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201936.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201936</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_201955.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_201955</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_202005.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_202005</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/NOTEBOOK OF 2023/IMG_20260501_202007.jpg" alt="Notebook of 2023">
+    <div class="meta">IMG_20260501_202007</div>
+  </div>
+  </div>
+ 
+<div id="s3" class="series">
+ <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/BETWEEN RAIN AND ROOTS/IMG-20260430-WA0124.jpg" alt="Between Rain and Roots">
+    <div class="meta">IMG-20260430-WA0124</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/BETWEEN RAIN AND ROOTS/IMG-20260430-WA0138.jpg" alt="Between Rain and Roots">
+    <div class="meta">IMG-20260430-WA0138</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/BETWEEN RAIN AND ROOTS/IMG-20260430-WA0139.jpg" alt="Between Rain and Roots">
+    <div class="meta">IMG-20260430-WA0139</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/BETWEEN RAIN AND ROOTS/IMG-20260430-WA0140.jpg" alt="Between Rain and Roots">
+    <div class="meta">IMG-20260430-WA0140</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/BETWEEN RAIN AND ROOTS/IMG-20260430-WA0141.jpg" alt="Between Rain and Roots">
+    <div class="meta">IMG-20260430-WA0141</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/BETWEEN RAIN AND ROOTS/IMG-20260430-WA0142.jpg" alt="Between Rain and Roots">
+    <div class="meta">IMG-20260430-WA0142</div>
+  </div>
+
+  <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/BETWEEN RAIN AND ROOTS/IMG-20260430-WA0148.jpg" alt="Between Rain and Roots">
+    <div class="meta">IMG-20260430-WA0148</div>
+  </div>
+  </div>
+
+ 
+<div id="s4" class="series"></div>
+<div id="s5" class="series">
+ <div class="artwork">
+    <img onclick="openLightbox(this.src)" src="images/AFTERMATH/AFTERMATH.png" alt="AFTERMATH">
+    <div class="meta">AFTERMATH</div>
+</div>
+</div>
+<div id="s6" class="series"></div>
+<div id="s7" class="series"></div>
+<div id="s8" class="series"></div>
+<div id="s9" class="series"></div>
+  </section>
+
+  <section id="exhibitions" class="section active">
+    <div class="page-number">06</div>
+    <h2 class="section-title">EXHIBITIONS</h2>
+    <div class="exhibition-list">
+      <div class="exhibition-item"><strong>2026</strong> – ANNUAL EXHIBITION OF THE INDIAN COLLEGE OF ART AND DRAFTMANSHIP,DUMDUM</div>
+      <div class="exhibition-item"><strong>2026</strong>- ANNUAL EXHIBITION OF RAMKRISHNA MISSION ,BOSE HOUSE CAMPUS,RISHRA</div>
+      
+      <div class="exhibition-item"><strong>2024</strong> – ANNUAL EXHIBITION OF THE INDIAN COLLEGE OF ART AND DRAFTMANSHIP,DUMDUM</div>
+      <div class="exhibition-item"><strong>2024</strong> – ANNUAL EXHIBITION OF ACADEMY OF FINE ARTS,KOLKATA</div>
+      </div>
+  </section>
+  <section id="research-papers" class="section active">
+    <div class="page-number">07</div>
+    <h2 class="section-title">RESEARCH PAPERS</h2>
+  </section>
+  <section id="SHOP" class="section active">
+    <div class="page-number">08</div>
+    <h2 class="section-title">SHOP</h2>
+    <p class="contents-intro">This section will be available soon.</p>
+  </section>
+  <section id="360 DEGREE ART GALLERY" class="section active">
+    <div class="page-number">09</div>
+    <h2 class="section-title">360 DEGREE ART GALLERY</h2>
+    <p class="contents-intro">This section will be available soon.</p>
+  </section>
+  <section id="members-only" class="section active">
+    <div class="page-number">10</div>
+    <h2 class="section-title">MEMBERS ONLY</h2>
+    <p class="contents-intro">This area is for members. Enter the password to continue.</p>
+    <div class="members-login" id="membersLoginPanel">
+      <form id="membersLoginForm" novalidate>
+        <label for="membersPassword" style="display:block;margin-bottom:10px;letter-spacing:.04em">PASSWORD</label>
+        <div class="members-password-row">
+          <input id="membersPassword" type="password" placeholder="Enter password" autocomplete="current-password" required aria-describedby="membersMessage">
+          <button type="button" id="toggleMembersPassword" aria-label="Show password" aria-pressed="false" onclick="setMembersPasswordVisibility()">SHOW</button>
+        </div>
+        <button type="button" id="membersEnterButton" onclick="submitMembersLogin(event)">ENTER</button>
+        <p id="membersMessage" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+  <section id="contact" class="section active">
+    <div class="page-number">11</div>
+    <h2 class="section-title">CONTACT :</h2>
+    <div class="contact-item"><strong>2026</strong> – +91 7439569586</div>
+    <div class="contact-item"><strong>2026</strong> – unofficialdebjitghoshal@gmail.com</div>
+    <div class="contact-item"><strong>2026</strong>- officialdebjitghoshal2004@GMAIL.COM</div>
+    <div class="contact-item"><strong>2026</strong> instagram: @ghoshaldebzit</div>
+  </section>
+
+
+</div>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Artwork viewer">
+  <button type="button" class="lightbox-close" onclick="closeLightbox()" aria-label="Close image viewer">×</button>
+  <button type="button" class="lightbox-prev" onclick="changeLightboxImage(-1, event)" aria-label="Previous artwork">&#10094;</button>
+  <div class="lightbox-content" onclick="event.stopPropagation()">
+    <img id="lightboxImg" src="" alt="Preview">
+    <div id="lightboxCounter" aria-live="polite">1 / 1</div>
+    <div id="toolbar">
+      <button type="button" id="rotateLeft">⟲ Rotate</button>
+      <button type="button" id="rotateRight">⟳ Rotate</button>
+      <button type="button" id="zoomIn">＋ Zoom In</button>
+      <button type="button" id="zoomOut">－ Zoom Out</button>
+      <button type="button" id="resetView">Reset</button>
+    </div>
+  </div>
+  <button type="button" class="lightbox-next" onclick="changeLightboxImage(1, event)" aria-label="Next artwork">&#10095;</button>
+</div>
+<script>
+
+let rotation = 0, scale = 1;
+let currentImageIndex = 0;
+let galleryImages = [];
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+
+function updateView(){
+  lightboxImg.style.transform = `scale(${scale}) rotate(${rotation}deg)`;
+}
+
+function openLightbox(src){
+  // Use only currently visible artworks. This also respects the artwork search results.
+  const activeSeries = [...document.querySelectorAll('#works .series.active')];
+  let visibleImages = activeSeries.flatMap(series =>
+    [...series.querySelectorAll('.artwork img')].filter(img => {
+      const card = img.closest('.artwork');
+      return card && getComputedStyle(card).display !== 'none';
+    })
+  );
+  if(!visibleImages.length){
+    visibleImages = [...document.querySelectorAll('#works .series .artwork img')]
+      .filter(img => {
+        const card = img.closest('.artwork');
+        return card && getComputedStyle(card).display !== 'none';
+      });
+  }
+  galleryImages = visibleImages;
+  currentImageIndex = galleryImages.findIndex(img => img.src === src);
+  if(currentImageIndex < 0) currentImageIndex = 0;
+  showLightboxImage();
+  lightbox.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function showLightboxImage(){
+  if(!galleryImages.length) return;
+  rotation = 0;
+  scale = 1;
+  lightboxImg.src = galleryImages[currentImageIndex].src;
+  lightboxImg.alt = galleryImages[currentImageIndex].alt || 'Artwork preview';
+  updateView();
+  document.getElementById('lightboxCounter').textContent =
+    `${currentImageIndex + 1} / ${galleryImages.length}`;
+}
+
+function changeLightboxImage(direction, event){
+  if(event) event.stopPropagation();
+  if(!galleryImages.length) return;
+  currentImageIndex = (currentImageIndex + direction + galleryImages.length) % galleryImages.length;
+  showLightboxImage();
+}
+
+function closeLightbox(){
+  lightbox.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('rotateLeft').onclick = event => {
+    event.stopPropagation(); rotation -= 90; updateView();
+  };
+  document.getElementById('rotateRight').onclick = event => {
+    event.stopPropagation(); rotation += 90; updateView();
+  };
+  document.getElementById('zoomIn').onclick = event => {
+    event.stopPropagation(); scale = Math.min(scale + 0.2, 5); updateView();
+  };
+  document.getElementById('zoomOut').onclick = event => {
+    event.stopPropagation(); scale = Math.max(scale - 0.2, 0.2); updateView();
+  };
+  document.getElementById('resetView').onclick = event => {
+    event.stopPropagation(); rotation = 0; scale = 1; updateView();
+  };
+  lightbox.addEventListener('click', event => {
+    if(event.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', event => {
+    if(!lightbox.classList.contains('active')) return;
+    if(event.key === 'ArrowRight') changeLightboxImage(1);
+    if(event.key === 'ArrowLeft') changeLightboxImage(-1);
+    if(event.key === 'Escape') closeLightbox();
+  });
+});
+
+function openSeries(id, el){
+  document.getElementById('folders').style.display='none';
+  document.getElementById('backBtn').style.display='inline-block';
+  document.querySelectorAll('.series').forEach(s=>s.classList.remove('active'));
+  const t=document.getElementById(id);
+  if(t) t.classList.add('active');
+}
+function goBack(){
+  document.getElementById('folders').style.display='grid';
+  document.getElementById('backBtn').style.display='none';
+  document.querySelectorAll('.series').forEach(s=>s.classList.remove('active'));
+}
+
+// Search all artwork by its image filename, alt text, or work label.
+(function(){
+  const input=document.getElementById('artworkSearch');
+  const button=document.getElementById('artworkSearchBtn');
+  const message=document.getElementById('searchMessage');
+  if(!input || !button || !message) return;
+  function searchArtwork(){
+    const query=input.value.trim().toLowerCase();
+    const folders=document.getElementById('folders');
+    const back=document.getElementById('backBtn');
+    const seriesList=[...document.querySelectorAll('#works .series')];
+    if(!query){
+      folders.style.display='grid';
+      back.style.display='none';
+      seriesList.forEach(series=>{
+        series.classList.remove('active');
+        series.querySelectorAll('.artwork').forEach(card=>card.style.display='');
+      });
+      message.textContent='';
+      return;
+    }
+    folders.style.display='none';
+    back.style.display='inline-block';
+    let total=0;
+    seriesList.forEach(series=>{
+      let matches=0;
+      series.querySelectorAll('.artwork').forEach(card=>{
+        const img=card.querySelector('img');
+        const filename=(img?.getAttribute('src')||'').split('/').pop()||'';
+        const searchable=[filename,img?.alt||'',card.querySelector('.meta')?.textContent||''].join(' ').toLowerCase();
+        const found=searchable.includes(query);
+        card.style.display=found?'':'none';
+        if(found){matches++;total++;}
+      });
+      series.classList.toggle('active',matches>0);
+    });
+    message.textContent=total?`${total} image${total===1?'':'s'} found. Click an image to open it.`:'No matching image found. Check the filename and try again.';
+    if(total) document.getElementById('works').scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  button.addEventListener('click',searchArtwork);
+  input.addEventListener('keydown',event=>{if(event.key==='Enter') searchArtwork();});
+})();
+/* GHOSHALZ — reversible, smooth GO DEEPER camera transition */
+(()=>{
+  const cover=document.getElementById('cover');
+  const title=cover && cover.querySelector('h1');
+  const firstPage=document.getElementById('contents');
+  const main=document.querySelector('.main');
+  if(!cover || !title || !firstPage || !main) return;
+
+  // Keep the opening screen pinned while the first CONTENTS page moves into view.
+  Object.assign(cover.style,{
+    position:'fixed', inset:'0', width:'100vw', height:'100vh', minHeight:'100vh',
+    margin:'0', zIndex:'2500', overflow:'visible', perspective:'1500px',
+    transformStyle:'preserve-3d', transformOrigin:'50% 50%'
+  });
+  // Place CONTENTS one gentle transition-runway below the opening screen,
+  // so the full CONTENTS list appears immediately after the intro instead of after several screens.
+  main.style.position='relative';
+  main.style.perspective='1500px';
+  main.style.perspectiveOrigin='50% 50%';
+  main.style.transformStyle='preserve-3d';
+
+  // The title must be controlled only by scroll, not by its entrance keyframe.
+  title.style.animation='none';
+  Object.assign(title.style,{
+    position:'relative', zIndex:'5', transformOrigin:'50% 50%',
+    transform:'translate3d(0,0,0) scale(1)', willChange:'transform,opacity,filter',
+    backfaceVisibility:'visible', textShadow:'0 18px 65px rgba(0,0,0,.28)'
+  });
+  const extras=cover.querySelectorAll('.profile-slider, p, small');
+  extras.forEach(el=>{
+    el.style.animation='none';
+    el.style.willChange='transform,opacity,filter';
+  });
+  Object.assign(firstPage.style,{
+    transformOrigin:'50% 50%', transformStyle:'preserve-3d',
+    backfaceVisibility:'hidden', willChange:'transform,opacity,filter'
+  });
+
+  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+  // Smoothstep gives a soft start and finish and is exactly reversible on scroll-up.
+  const smooth=t=>t*t*(3-2*t);
+  let raf=0;
+  function paint(){
+    raf=0;
+    const runway=Math.max(700, window.innerHeight*1.12);
+    // The CONTENTS page arrives at the viewport top as the intro finishes.
+    main.style.marginTop=`${runway}px`;
+    const raw=clamp((window.scrollY || window.pageYOffset || 0)/runway,0,1);
+    const p=smooth(raw);
+
+    // Wordmark travels straight toward the viewer, grows, then dissolves.
+    const push=Math.pow(p,1.32);
+    const z=push*1550;
+    const scale=1+push*5.2;
+    title.style.transform=`translate3d(0,0,${z}px) scale(${scale})`;
+    title.style.opacity=String(1-smooth(clamp((p-.38)/.58,0,1)));
+    title.style.filter=`blur(${push*15}px)`;
+
+    // Supporting cover elements follow the same forward camera movement.
+    extras.forEach(el=>{
+      el.style.transform=`translate3d(0,0,${push*360}px) scale(${1+push*.2})`;
+      el.style.opacity=String(1-smooth(clamp(p/.72,0,1)));
+      el.style.filter=`blur(${push*8}px)`;
+    });
+    cover.style.opacity=String(1-smooth(clamp((p-.68)/.32,0,1)));
+    // Do not set visibility:hidden: keeping it renderable makes reverse scroll seamless.
+    cover.style.pointerEvents=p>.985?'none':'auto';
+
+    // CONTENTS starts deep behind the screen and glides toward the viewer.
+    const pageZ=-1350*(1-p);
+    const pageScale=.62+.38*p;
+    const pageRotate=7*(1-p);
+    firstPage.style.transform=`translate3d(0,0,${pageZ}px) rotateX(${pageRotate}deg) scale(${pageScale})`;
+    firstPage.style.opacity=String(smooth(clamp((p-.06)/.82,0,1)));
+    firstPage.style.filter=`blur(${(1-p)*8}px)`;
+  }
+  function requestPaint(){if(!raf) raf=requestAnimationFrame(paint);}
+  window.addEventListener('scroll',requestPaint,{passive:true});
+  window.addEventListener('resize',requestPaint,{passive:true});
+  // Initial paint and bfcache/page restore support.
+  paint();
+  window.addEventListener('pageshow',requestPaint);
+})();
+
+// GHOSHALZ opening profile slideshow: add up to 10 photos in image/ as profile-01.jpg ... profile-10.jpg.
+(function(){
+  const img=document.getElementById('profileSlide');
+  const dotsWrap=document.getElementById('profileDots');
+  const prev=document.getElementById('profilePrev');
+  const next=document.getElementById('profileNext');
+  if(!img || !dotsWrap || !prev || !next) return;
+  const photos=Array.from({length:10},(_,i)=>`images/profile-${String(i+1).padStart(2,'0')}.jpg`);
+  let current=0, timer;
+  photos.forEach((src,i)=>{
+    const dot=document.createElement('button');
+    dot.type='button'; dot.setAttribute('aria-label',`Show profile photo ${i+1}`);
+    dot.addEventListener('click',()=>show(i,true)); dotsWrap.appendChild(dot);
+  });
+  const dots=[...dotsWrap.children];
+  function show(index,resetTimer=false){
+    current=(index+photos.length)%photos.length;
+    img.style.opacity='0';
+    window.setTimeout(()=>{img.src=photos[current];img.style.opacity='1';},140);
+    dots.forEach((dot,i)=>dot.classList.toggle('active',i===current));
+    if(resetTimer) restart();
+  }
+  function restart(){window.clearInterval(timer);timer=window.setInterval(()=>show(current+1),4000);}
+  prev.addEventListener('click',()=>show(current-1,true));
+  next.addEventListener('click',()=>show(current+1,true));
+  img.addEventListener('error',()=>{img.style.opacity='.25';img.alt='Add profile photos as images/profile-01.jpg to images/profile-10.jpg';});
+  show(0); restart();
+})();
+
+// GHOSHALZ: seven colour themes. Medium is the default on every fresh visit.
+(function(){
+  const buttons = document.querySelectorAll("[data-set-theme]");
+  function setTheme(theme){
+    const safeTheme = ["light","medium","dark","yellow-ochre","brown","prussian-blue","royal-red"].includes(theme) ? theme : "medium";
+    document.body.dataset.theme = safeTheme;
+    buttons.forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.setTheme === safeTheme));
+    });
+  }
+  buttons.forEach(button => {
+    button.addEventListener("click", () => setTheme(button.dataset.setTheme));
+  });
+  setTheme("medium");
+})();
+
+// GHOSHALZ Members Only access gate — direct form handlers for reliable feedback.
+function setMembersPasswordVisibility(){
+  const input=document.getElementById('membersPassword');
+  const button=document.getElementById('toggleMembersPassword');
+  if(!input || !button) return;
+  const show=input.type==='password';
+  input.type=show?'text':'password';
+  button.textContent=show?'HIDE':'SHOW';
+  button.setAttribute('aria-label',show?'Hide password':'Show password');
+  button.setAttribute('aria-pressed',String(show));
+  input.focus();
+}
+// সতর্কতা: এটা শুধু সাময়িক গেট; পাসওয়ার্ড browser-এ দেখা যায়।
+const MEMBERS_PASSWORD='CHANGE_ME';
+function submitMembersLogin(event){
+  if(event) event.preventDefault();
+  const input=document.getElementById('membersPassword');
+  const message=document.getElementById('membersMessage');
+  const panel=document.getElementById('membersLoginPanel');
+  const content=document.getElementById('membersContent');
+  if(!input || !message || !panel || !content) return false;
+  if(input.value === MEMBERS_PASSWORD){
+    message.textContent='';
+    const loader=document.getElementById('membersLoading');
+    const ring=document.getElementById('membersLoadingRing');
+    const label=document.getElementById('membersLoadingLabel');
+    const enter=document.getElementById('membersEnterButton');
+    if(enter) enter.disabled=true;
+    if(loader && ring){
+      loader.classList.add('is-visible');
+      loader.setAttribute('aria-hidden','false');
+      ring.style.setProperty('--ring-progress','0deg');
+      ring.classList.remove('complete');
+      label.textContent='OPENING PRIVATE SPACE';
+      const start=performance.now();
+      const duration=1250;
+      function animateRing(now){
+        const progress=Math.min((now-start)/duration,1);
+        ring.style.setProperty('--ring-progress',(progress*360)+'deg');
+        if(progress<1){ requestAnimationFrame(animateRing); }
+        else{
+          ring.classList.add('complete');
+          label.textContent='ACCESS GRANTED';
+          window.setTimeout(function(){
+            loader.classList.remove('is-visible');
+            loader.setAttribute('aria-hidden','true');
+            panel.hidden=true;
+            panel.style.display='none';
+            content.classList.add('is-open');
+            content.setAttribute('aria-hidden','false');
+            document.getElementById('membersBackButton')?.classList.add('is-visible');
+            document.body.style.overflow='hidden';
+            document.getElementById('membersBackButton')?.focus();
+            if(enter) enter.disabled=false;
+          },250);
+        }
+      }
+      requestAnimationFrame(animateRing);
+    }else{
+      panel.hidden=true; panel.style.display='none';
+      content.classList.add('is-open'); content.setAttribute('aria-hidden','false');
+      document.getElementById('membersBackButton')?.classList.add('is-visible');
+      document.body.style.overflow='hidden';
+      document.getElementById('membersBackButton')?.focus();
+      if(enter) enter.disabled=false;
+    }
+    input.value='';
+  }else{
+    const enter=document.getElementById('membersEnterButton');
+    if(enter) enter.disabled=false;
+    message.textContent='Incorrect password. Please try again.';
+    message.style.color='#d92d20';
+    message.setAttribute('role','alert');
+    input.value='';
+    input.focus();
+  }
+  return false;
+}
+function closeMembersRoom(){
+  const room=document.getElementById('membersContent');
+  const panel=document.getElementById('membersLoginPanel');
+  const input=document.getElementById('membersPassword');
+  const message=document.getElementById('membersMessage');
+  if(room){room.classList.remove('is-open');room.setAttribute('aria-hidden','true');}
+  document.getElementById('membersBackButton')?.classList.remove('is-visible');
+  if(panel){panel.hidden=false;panel.style.display='block';}
+  if(input){input.value='';input.type='password';input.focus();}
+  const toggle=document.getElementById('toggleMembersPassword');
+  if(toggle){toggle.textContent='SHOW';toggle.setAttribute('aria-label','Show password');toggle.setAttribute('aria-pressed','false');}
+  if(message) message.textContent='';
+  document.body.style.overflow='';
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  const input=document.getElementById('membersPassword');
+  const panel=document.getElementById('membersLoginPanel');
+  const content=document.getElementById('membersContent');
+  const message=document.getElementById('membersMessage');
+  const form=document.getElementById('membersLoginForm');
+  const enter=document.getElementById('membersEnterButton');
+  if(panel) { panel.hidden=false; panel.style.display='block'; }
+  if(content) { content.classList.remove('is-open'); content.setAttribute('aria-hidden','true'); }
+  document.getElementById('membersBackButton')?.classList.remove('is-visible');
+  if(message) message.textContent='';
+  if(input) {
+    input.addEventListener('input',function(){ if(message) message.textContent=''; });
+    input.addEventListener('keydown',function(event){
+      if(event.key==='Enter') { event.preventDefault(); submitMembersLogin(event); }
+    });
+  }
+  if(form) form.addEventListener('submit',function(event){ event.preventDefault(); submitMembersLogin(event); });
+  if(enter) enter.addEventListener('click',function(event){ event.preventDefault(); submitMembersLogin(event); });
+});
+</script>
+
+
+<!-- Blue progress ring transition into the private Members Only space. -->
+<div id="membersLoading" class="members-loading" aria-hidden="true" role="status">
+  <div id="membersLoadingRing" class="members-loading-ring" aria-hidden="true"></div>
+  <div id="membersLoadingLabel" class="members-loading-label">OPENING PRIVATE SPACE</div>
+</div>
+
+<!-- Separate full-screen Members Only room; intentionally outside the main page sections. -->
+<div id="membersContent" class="members-room" aria-live="polite" aria-hidden="true">
+  <div class="members-room-inner">
+    <div class="members-room-kicker">GHOSHALZ / PRIVATE SPACE</div>
+    <h1>WELCOME, MEMBER</h1>
+    <p>You have entered the Members Only area.</p>
+    <div class="members-room-divider"></div>
+    <p class="members-room-note">Your private member space begins here.</p>
+  </div>
+</div>
+
+<button type="button" id="membersBackButton" onclick="closeMembersRoom()" aria-label="Back to password entry">← BACK</button>
+
+<div id="sectionTrain" aria-hidden="true">
+  <div class="train-track"></div>
+  <div class="toy-engine">
+    <div class="toy-wagon gold"><i class="toy-wheel"></i></div>
+    <div class="toy-wagon"><i class="toy-wheel"></i></div>
+    <div class="engine-body"><i class="engine-cabin"><i class="engine-window"></i></i><i class="engine-stack"></i><i class="engine-nose"></i><i class="engine-wheels"></i><i class="smoke"></i><i class="smoke s2"></i><i class="smoke s3"></i></div>
+  </div>
+</div>
+<script>
+// Run one slow crossing only when the active section actually changes; keep it hidden between changes.
+(function(){
+  const train=document.getElementById('sectionTrain');
+  if(!train || !('IntersectionObserver' in window)) return;
+  let currentSection='', firstSection=true, restartTimer, crossing=0;
+  const observer=new IntersectionObserver(entries=>{
+    const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+    if(!visible) return;
+    const id=visible.target.id;
+    if(!id || id===currentSection) return;
+    currentSection=id;
+    if(firstSection){firstSection=false;return;}
+    window.clearTimeout(restartTimer);
+    train.classList.remove('is-running');
+    crossing++;
+    train.style.setProperty('--train-duration',(18 + (crossing % 4) * 1.8)+'s');
+    void train.offsetWidth;
+    train.classList.add('is-running');
+    const duration=parseFloat(getComputedStyle(train).getPropertyValue('--train-duration'))*1000;
+    restartTimer=window.setTimeout(()=>train.classList.remove('is-running'),duration+100);
+  },{root:null,rootMargin:'-22% 0px -28% 0px',threshold:[0,.15,.35,.55]});
+  document.querySelectorAll('.main > .section').forEach(section=>observer.observe(section));
+})();
+</script>
+
+<script>
+(function(){
+  if(document.getElementById('ghoshalz-motion-script')) return;
+  const marker=document.createElement('span');marker.id='ghoshalz-motion-script';marker.hidden=true;document.body.appendChild(marker);
+  document.body.classList.add('gh-motion-ready');
+
+  const progress=document.createElement('div');progress.id='ghoshalz-progress';document.body.appendChild(progress);
+  const glow=document.createElement('div');glow.id='ghoshalz-mouse-glow';document.body.appendChild(glow);
+  const cover=document.querySelector('.cover');
+  if(cover){const orb=document.createElement('div');orb.id='ghoshalz-orb';cover.prepend(orb);}
+
+  const revealTargets=document.querySelectorAll('.section:not(#contents),.artwork,.folder,.exhibition-item,.contact-box,.members-login');
+  const observer=('IntersectionObserver' in window)?new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add('gh-revealed');observer.unobserve(entry.target);}
+    });
+  },{threshold:.12,rootMargin:'0px 0px -35px 0px'}):null;
+  revealTargets.forEach((el,i)=>{
+    el.style.transitionDelay=(Math.min(i%5,4)*65)+'ms';
+    if(observer)observer.observe(el);else el.classList.add('gh-revealed');
+  });
+
+  let ticking=false;
+  function updateProgress(){
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    progress.style.width=(max>0?(window.scrollY/max)*100:0)+'%';
+    ticking=false;
+  }
+  window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(updateProgress);ticking=true;}},{passive:true});
+  updateProgress();
+
+  if(matchMedia('(pointer:fine)').matches){
+    window.addEventListener('mousemove',e=>{
+      glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';glow.style.opacity='.75';
+    },{passive:true});
+    document.addEventListener('mouseleave',()=>glow.style.opacity='0');
+  }
+
+  // Reveal newly opened series/artwork cards too, without changing existing gallery logic.
+  const dynamicObserver=observer;
+  if(dynamicObserver){
+    const mo=new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(node=>{
+      if(node.nodeType===1 && node.matches && node.matches('.artwork,.folder,.section:not(#contents)')){
+        node.classList.remove('gh-revealed');dynamicObserver.observe(node);
+      }
+      if(node.nodeType===1 && node.querySelectorAll)node.querySelectorAll('.artwork,.folder,.section:not(#contents)').forEach(el=>dynamicObserver.observe(el));
+    })));
+    mo.observe(document.body,{childList:true,subtree:true});
+  }
+})();
+</script>
+
+
+<script>
+(function(){
+  const layer=document.createElement('div');
+  layer.id='ghoshalz-click-particles';
+  layer.setAttribute('aria-hidden','true');
+  document.body.appendChild(layer);
+
+  const shapes=['line','square','triangle','circle'];
+  const colors=['#dcecff','#a9cfff','#f2e5c8','#c4d7e8','#ffffff'];
+
+  document.addEventListener('click',function(event){
+    // Avoid clicks on controls that trigger navigation or submit forms.
+    if(event.target.closest('input,textarea,select,button[type="submit"]')) return;
+    const count=18;
+    for(let i=0;i<count;i++){
+      const p=document.createElement('span');
+      p.className='gh-click-particle '+shapes[Math.floor(Math.random()*shapes.length)];
+      p.style.left=(Math.random()*100)+'vw';
+      p.style.setProperty('--shape-size',(8+Math.random()*24)+'px');
+      p.style.setProperty('--particle-color',colors[Math.floor(Math.random()*colors.length)]);
+      p.style.setProperty('--fall-time',(1.8+Math.random()*2.2)+'s');
+      p.style.setProperty('--drift',(-100+Math.random()*200)+'px');
+      p.style.setProperty('--spin',(-360+Math.random()*720)+'deg');
+      layer.appendChild(p);
+      p.addEventListener('animationend',()=>p.remove(),{once:true});
+    }
+  });
+})();
+</script>
+
+</body></html>
